@@ -71,9 +71,13 @@ Versions are pinned in `web/package.json` and `web/package-lock.json`. The scaff
 
 The development stack (API, web, PostgreSQL, Redis and Qdrant) is defined in `docker-compose.yml`. Start it with `docker compose up --build`; see [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) for verification and teardown commands. Health endpoints are added by FOUND-008.
 
+## CI
+
+`.github/workflows/ci.yml` runs on pushes to `main` and on pull requests: backend ruff/mypy/pytest plus `docker compose config -q`, and frontend lint/typecheck/Vitest/production build. Actions are pinned by commit SHA and runtime versions come from `.python-version` and `.nvmrc`. No secrets or external provider credentials are required.
+
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. CI is added by FOUND-007.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands.
 
 ## Status
 
