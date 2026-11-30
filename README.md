@@ -44,6 +44,21 @@ python3 -m pytest tests
 
 `apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. No domain routes, provider clients or persistence are wired yet.
 
+## Frontend scaffold
+
+The workspace lives in `web/` with React 19, TypeScript strict mode, Vite 8 and Vitest. From the repository root:
+
+```bash
+cd web
+npm install
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Versions are pinned in `web/package.json` and `web/package-lock.json`. The scaffold renders an accessible application shell only; no API client, routing or domain UI is wired yet.
+
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. Docker Compose, CI and health endpoints are added by FOUND-006, FOUND-007 and FOUND-008.
