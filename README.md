@@ -44,6 +44,10 @@ python3 -m pytest tests
 
 `apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. No domain routes, provider clients or persistence are wired yet.
 
+## Configuration
+
+Copy `.env.example` to `.env` for local development; never commit real credentials. Settings are validated by `apex.platform.config.Settings` and cached behind `get_settings()`. LLM access is disabled by default, and live provider access requires explicit opt-in. Use `Settings.safe_dict()` before logging configuration: it masks API keys and URL passwords.
+
 ## Frontend scaffold
 
 The workspace lives in `web/` with React 19, TypeScript strict mode, Vite 8 and Vitest. From the repository root:
