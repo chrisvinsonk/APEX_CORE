@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-09-06T13:00:00Z",
+    "air_temperature": 27.5,
+    "track_temperature": 41.2,
+    "humidity": 54,
+    "pressure": 1013.2,
+    "wind_speed": 2.1,
+    "wind_direction": 180,
+    "rainfall": false
+  }
+]
