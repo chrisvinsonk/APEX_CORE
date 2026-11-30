@@ -18,3 +18,7 @@ Adapters are injected into orchestration code, so tests use fake clients and com
 `apex.data_platform.fastf1.FastF1CatalogAdapter` implements `SessionCatalogPort` against a narrow `FastF1Client` protocol (`get_events`, `get_sessions`, `get_drivers`). Stable keys use `<year>-<event-slug>` for meetings and `<meeting-key>-<session-slug>` for sessions. Timezone-naive source dates are ignored with a warning rather than assumed to be UTC; missing rows are skipped with warnings and `partial=True`. Client timeouts/connection errors map to `ProviderTransientError`, other failures to `ProviderPermanentError`.
 
 `FastF1SdkClient` is an optional lazy SDK binding. It imports FastF1 only when constructed and raises an actionable `ProviderPermanentError` when the SDK is unavailable. Its live path was not executed here: no live provider access is authorized for this work.
+
+## OpenF1 catalog adapter (DATA-003)
+
+`apex.data_platform.openf1.OpenF1CatalogAdapter` implements `SessionCatalogPort` against an `OpenF1Client` JSON protocol. Meeting/session/driver keys are the provider's numeric IDs as strings. Queries are limited to the `meetings`, `sessions` and `drivers` endpoints; name and date filters are applied locally so no undocumented query parameters are assumed. ISO timestamps with offsets are converted to UTC; naive timestamps are ignored with a warning. 4xx responses are permanent errors, 5xx/timeouts are transient errors. `OpenF1HttpClient` is historical/free-only, requires HTTPS, uses a bounded timeout and does not handle credentials or sponsored live access.
