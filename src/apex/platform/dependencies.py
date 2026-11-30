@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from apex.data_platform.persistence import CanonicalRepositoryPort
+from apex.knowledge.contracts import DocumentRepositoryPort, EmbeddingPort, VectorStorePort
 from apex.platform.jobs import IngestorPort
 
 
@@ -12,10 +13,14 @@ from apex.platform.jobs import IngestorPort
 class ApiDependencies:
     """Optional adapters injected by tests or the local development host.
 
-    The default repository is in-memory; the file-backed store remains the
-    local-development option while ADR-004 is Proposed. No provider client is
-    constructed here, so the live ingestion path is never wired accidentally.
+    The default repositories and vector store are in-memory; file-backed stores
+    and Qdrant are local-development/injected options while ADR-004 is Proposed.
+    No provider, vector-service or LLM client is constructed here, so no live
+    external path is wired accidentally.
     """
 
     repository: CanonicalRepositoryPort | None = None
     ingestor: IngestorPort | None = None
+    document_repository: DocumentRepositoryPort | None = None
+    vector_store: VectorStorePort | None = None
+    embedding: EmbeddingPort | None = None

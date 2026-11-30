@@ -4,10 +4,17 @@ from fastapi import FastAPI
 
 from apex import __version__
 from apex.data_platform.persistence import InMemoryCanonicalRepository
+from apex.knowledge.chunking import ChunkConfig
+from apex.knowledge.documents import DocumentIngestionService, InMemoryDocumentRepository
+from apex.knowledge.embeddings import HashEmbedding
+from apex.knowledge.pipeline import KnowledgeIndexService, KnowledgeRetrievalService
+from apex.knowledge.vector import InMemoryVectorStore
 from apex.platform.api.catalog import create_catalog_router
 from apex.platform.api.comparisons import create_comparison_router
 from apex.platform.api.errors import install_error_handlers
 from apex.platform.api.ingestions import create_ingestion_router
+from apex.platform.api.knowledge import create_knowledge_router
+from apex.platform.api.race_engineer import create_race_engineer_router
 from apex.platform.config import APP_NAME, get_settings
 from apex.platform.dependencies import ApiDependencies
 from apex.platform.health import create_health_router
@@ -15,15 +22,16 @@ from apex.platform.jobs import IngestionJobService
 from apex.platform.logging import CorrelationIdMiddleware, configure_logging
 from apex.platform.services.catalog import CatalogService
 from apex.platform.services.comparisons import ComparisonService
+from apex.platform.services.knowledge import KnowledgeApplicationService
+from apex.platform.services.race_engineer import RaceEngineerApplicationService
 
 
 def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
     """Create an isolated FastAPI application instance.
 
     Domain routers are attached through versioned application services. The
-    default instance has an in-memory canonical repository and no provider
-    client, so ingestion returns a stable SOURCE_UNAVAILABLE error until an
-    ingestor is injected.
+    default instance has in-memory stores and no provider, vector-service or
+    LLM client, so no external path is wired accidentally.
     """
     instance = FastAPI(title=APP_NAME, version=__version__)
     settings = get_settings()
@@ -44,9 +52,41 @@ def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
         IngestionJobService(ingestor) if ingestor is not None else None
     )
 
+    document_repository = instance.state.api_dependencies.document_repository
+    if document_repository is None:
+        document_repository = InMemoryDocumentRepository()
+    vector_store = instance.state.api_dependencies.vector_store
+    if vector_store is None:
+        vector_store = InMemoryVectorStore()
+    embedding = instance.state.api_dependencies.embedding
+    if embedding is None:
+        embedding = HashEmbedding(settings.knowledge_embedding_dimensions)
+    chunk_config = ChunkConfig(
+        max_chars=settings.knowledge_chunk_max_chars,
+        overlap_chars=settings.knowledge_chunk_overlap_chars,
+    )
+    knowledge_service = KnowledgeApplicationService(
+        KnowledgeIndexService(
+            DocumentIngestionService(document_repository),
+            vector_store,
+            embedding,
+            chunk_config=chunk_config,
+        ),
+        KnowledgeRetrievalService(vector_store, embedding),
+    )
+    instance.state.knowledge_service = knowledge_service
+    engineer_service = RaceEngineerApplicationService(
+        instance.state.comparison_service,
+        knowledge_service,
+        max_tool_calls=settings.agent_max_tool_calls,
+    )
+    instance.state.race_engineer_service = engineer_service
+
     instance.include_router(create_catalog_router(CatalogService(repository)))
     instance.include_router(create_ingestion_router(instance.state.ingestion_jobs))
     instance.include_router(create_comparison_router(instance.state.comparison_service))
+    instance.include_router(create_knowledge_router(knowledge_service))
+    instance.include_router(create_race_engineer_router(engineer_service))
     return instance
 
 

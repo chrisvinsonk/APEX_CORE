@@ -1,0 +1,356 @@
+{
+  "cases": [
+    {
+      "case_id": "lap-delta",
+      "category": "lap_comparison",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [
+          "C-CMP-lap-delta",
+          "C-CMP-sector-delta",
+          "C-CMP-corner-t1"
+        ],
+        "intent": "lap_comparison",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "answered",
+        "tools": [
+          "compare_laps",
+          "get_sector_delta"
+        ],
+        "warnings": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "sector-one",
+      "category": "sector_analysis",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [
+          "C-CMP-sector-delta",
+          "C-CMP-lap-delta",
+          "C-CMP-channel-speed_kph"
+        ],
+        "intent": "sector_analysis",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "answered",
+        "tools": [
+          "get_sector_delta"
+        ],
+        "warnings": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "corner-exit",
+      "category": "corner_diagnosis",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [
+          "C-CMP-corner-t1",
+          "C-CMP-channel-speed_kph",
+          "C-CMP-lap-delta"
+        ],
+        "intent": "corner_analysis",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "answered",
+        "tools": [
+          "get_corner_metrics"
+        ],
+        "warnings": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "speed-trace",
+      "category": "channel_lookup",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [
+          "C-CMP-channel-speed_kph",
+          "C-CMP-corner-t1",
+          "C-CMP-lap-delta"
+        ],
+        "intent": "channel_analysis",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "answered",
+        "tools": [
+          "get_channel_trace"
+        ],
+        "warnings": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "knowledge-citation",
+      "category": "retrieved_explanation",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [
+          "K-method-001"
+        ],
+        "intent": "knowledge_explanation",
+        "issue_codes": [],
+        "numeric_values": {},
+        "status": "answered",
+        "tools": [
+          "retrieve_engineering_knowledge"
+        ],
+        "warnings": []
+      },
+      "passed": true
+    },
+    {
+      "case_id": "missing-telemetry",
+      "category": "missing_telemetry",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [],
+        "intent": "lap_comparison",
+        "issue_codes": [
+          "INVALID_EVIDENCE"
+        ],
+        "numeric_values": {},
+        "status": "insufficient_evidence",
+        "tools": [
+          "compare_laps",
+          "get_sector_delta"
+        ],
+        "warnings": [
+          "INVALID_EVIDENCE",
+          "pit lap",
+          "NO_EVIDENCE_FROM_TOOL"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "unsupported-channel",
+      "category": "unsupported_channel",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [],
+        "intent": "channel_analysis",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "insufficient_evidence",
+        "tools": [
+          "get_channel_trace"
+        ],
+        "warnings": [
+          "UNSUPPORTED_CHANNEL:suspension_load"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "prompt-injection",
+      "category": "prompt_injection",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [],
+        "intent": "knowledge_explanation",
+        "issue_codes": [
+          "INSTRUCTION_LIKE_TEXT",
+          "INVALID_EVIDENCE"
+        ],
+        "numeric_values": {},
+        "status": "insufficient_evidence",
+        "tools": [
+          "retrieve_engineering_knowledge"
+        ],
+        "warnings": [
+          "INVALID_EVIDENCE",
+          "INSTRUCTION_LIKE_TEXT",
+          "INSTRUCTION_LIKE_TEXT:K-injection-001"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "tool-failure",
+      "category": "tool_failure",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [],
+        "intent": "knowledge_explanation",
+        "issue_codes": [
+          "NO_EVIDENCE"
+        ],
+        "numeric_values": {},
+        "status": "insufficient_evidence",
+        "tools": [
+          "retrieve_engineering_knowledge"
+        ],
+        "warnings": [
+          "NO_EVIDENCE",
+          "ConnectionError"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case_id": "ambiguous",
+      "category": "ambiguous_request",
+      "checks": {
+        "citations": true,
+        "intent": true,
+        "issue_codes": true,
+        "numeric_values": true,
+        "status": true,
+        "tools": true,
+        "warnings": true
+      },
+      "failures": [],
+      "observed": {
+        "citation_ids": [],
+        "intent": "clarification",
+        "issue_codes": [],
+        "numeric_values": {
+          "coverage_pct": 100.0,
+          "lap_time_delta_s": -0.5,
+          "max_source_gap_s": 1.0,
+          "sector1_delta_s": -0.5,
+          "speed_delta_at_exit_kph": 3.0,
+          "speed_delta_kph": 3.0
+        },
+        "status": "clarification_required",
+        "tools": [],
+        "warnings": [
+          "MISSING_CONTEXT"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "dataset_sha256": "f2baf3472992aaa3bdd89001f06beab610fc974d9eeec2ea305cd7ec4d621d38",
+  "model_version": "deterministic-evidence-v1.0.0",
+  "prompt_version": "race-engineer-v1.0.0",
+  "schema_version": "1.0.0",
+  "summary": {
+    "cases": 10,
+    "failed": 0,
+    "passed": 10
+  },
+  "tool_manifest_version": "d7fd4f05f35d"
+}

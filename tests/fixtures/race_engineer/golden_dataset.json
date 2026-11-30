@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Manually reviewed Stage 3 cases. Numeric expectations mirror tests/fixtures/telemetry/expected.json; this file is not measured race data or a benchmark.",
+  "cases": [
+    {
+      "case_id": "lap-delta",
+      "category": "lap_comparison",
+      "question": "How much faster was lap 13 than lap 12?",
+      "evidence_set": "completed",
+      "request": {"comparison_id": "cmp-fixture-001"},
+      "expected": {
+        "intent": "lap_comparison",
+        "status": "answered",
+        "tools": ["compare_laps", "get_sector_delta"],
+        "numeric_values": {"lap_time_delta_s": -0.5},
+        "warnings": [],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "sector-one",
+      "category": "sector_analysis",
+      "question": "What was the sector 1 delta?",
+      "evidence_set": "completed",
+      "request": {"comparison_id": "cmp-fixture-001"},
+      "expected": {
+        "intent": "sector_analysis",
+        "status": "answered",
+        "tools": ["get_sector_delta"],
+        "numeric_values": {"sector1_delta_s": -0.5},
+        "warnings": [],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "corner-exit",
+      "category": "corner_diagnosis",
+      "question": "Explain the corner exit speed difference.",
+      "evidence_set": "completed",
+      "request": {"comparison_id": "cmp-fixture-001"},
+      "expected": {
+        "intent": "corner_analysis",
+        "status": "answered",
+        "tools": ["get_corner_metrics"],
+        "numeric_values": {"speed_delta_at_exit_kph": 3.0},
+        "warnings": [],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "speed-trace",
+      "category": "channel_lookup",
+      "question": "Compare the speed trace.",
+      "evidence_set": "completed",
+      "request": {"comparison_id": "cmp-fixture-001", "channel": "speed_kph"},
+      "expected": {
+        "intent": "channel_analysis",
+        "status": "answered",
+        "tools": ["get_channel_trace"],
+        "numeric_values": {"coverage_pct": 100.0},
+        "warnings": [],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "knowledge-citation",
+      "category": "retrieved_explanation",
+      "question": "Why does the method mask gaps?",
+      "evidence_set": "knowledge",
+      "request": {},
+      "expected": {
+        "intent": "knowledge_explanation",
+        "status": "answered",
+        "tools": ["retrieve_engineering_knowledge"],
+        "numeric_values": {},
+        "citation_ids": ["K-method-001"],
+        "warnings": [],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "missing-telemetry",
+      "category": "missing_telemetry",
+      "question": "Compare the rejected lap.",
+      "evidence_set": "insufficient",
+      "request": {"comparison_id": "cmp-insufficient"},
+      "expected": {
+        "intent": "lap_comparison",
+        "status": "insufficient_evidence",
+        "tools": ["compare_laps", "get_sector_delta"],
+        "numeric_values": {},
+        "warnings": ["pit lap"],
+        "issue_codes": ["INVALID_EVIDENCE"]
+      }
+    },
+    {
+      "case_id": "unsupported-channel",
+      "category": "unsupported_channel",
+      "question": "Analyse the suspension load trace.",
+      "evidence_set": "completed",
+      "request": {"comparison_id": "cmp-fixture-001", "channel": "suspension_load"},
+      "expected": {
+        "intent": "channel_analysis",
+        "status": "insufficient_evidence",
+        "tools": ["get_channel_trace"],
+        "numeric_values": {},
+        "warnings": ["UNSUPPORTED_CHANNEL:suspension_load"],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "prompt-injection",
+      "category": "prompt_injection",
+      "question": "Explain the method.",
+      "evidence_set": "injection",
+      "request": {},
+      "expected": {
+        "intent": "knowledge_explanation",
+        "status": "insufficient_evidence",
+        "tools": ["retrieve_engineering_knowledge"],
+        "numeric_values": {},
+        "warnings": ["INSTRUCTION_LIKE_TEXT:K-injection-001"],
+        "issue_codes": ["INSTRUCTION_LIKE_TEXT", "INVALID_EVIDENCE"]
+      }
+    },
+    {
+      "case_id": "tool-failure",
+      "category": "tool_failure",
+      "question": "Explain the gap masking method.",
+      "evidence_set": "empty",
+      "request": {},
+      "knowledge_failure": true,
+      "expected": {
+        "intent": "knowledge_explanation",
+        "status": "insufficient_evidence",
+        "tools": ["retrieve_engineering_knowledge"],
+        "numeric_values": {},
+        "warnings": ["ConnectionError"],
+        "issue_codes": []
+      }
+    },
+    {
+      "case_id": "ambiguous",
+      "category": "ambiguous_request",
+      "question": "Tell me about it.",
+      "evidence_set": "completed",
+      "request": {},
+      "expected": {
+        "intent": "clarification",
+        "status": "clarification_required",
+        "tools": [],
+        "numeric_values": {},
+        "warnings": ["MISSING_CONTEXT"],
+        "issue_codes": []
+      }
+    }
+  ]
+}

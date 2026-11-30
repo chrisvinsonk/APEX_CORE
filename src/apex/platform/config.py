@@ -72,6 +72,23 @@ class Settings(BaseSettings):
     fastf1_cache_dir: Path = Path("/app/.cache/fastf1")
     openf1_live_enabled: bool = False
     health_check_timeout_seconds: float = Field(default=2.0, gt=0.0)
+    knowledge_collection: str = "apex_engineering_knowledge"
+    knowledge_embedding_model: str = "hash-embed-v1"
+    knowledge_embedding_dimensions: int = Field(default=128, ge=8, le=4096)
+    knowledge_chunk_max_chars: int = Field(default=1200, ge=200, le=8000)
+    knowledge_chunk_overlap_chars: int = Field(default=200, ge=0)
+    agent_max_tool_calls: int = Field(default=6, ge=1, le=12)
+
+    @model_validator(mode="after")
+    def validate_knowledge_configuration(self) -> Settings:
+        if self.knowledge_chunk_overlap_chars >= self.knowledge_chunk_max_chars:
+            raise ValueError(
+                "KNOWLEDGE_CHUNK_OVERLAP_CHARS must be smaller than "
+                "KNOWLEDGE_CHUNK_MAX_CHARS"
+            )
+        if self.knowledge_embedding_model != "hash-embed-v1":
+            raise ValueError("only hash-embed-v1 is available in local deterministic mode")
+        return self
 
     @model_validator(mode="after")
     def validate_llm_configuration(self) -> Settings:

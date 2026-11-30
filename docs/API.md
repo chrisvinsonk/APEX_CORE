@@ -34,6 +34,21 @@ The request supplies `session_id`, optional `driver_id`, lap numbers and lap-key
 
 See [TELEMETRY.md](TELEMETRY.md) for units, alignment and quality semantics.
 
+## Engineering knowledge (RAG-001–RAG-003)
+
+- `POST /api/v1/knowledge/documents` — ingests an approved engineering document and returns `201 Created` with an `IndexReport` (document ID, chunk count, embedding model, content hash and schema version). Restricted licences return `403 FORBIDDEN`.
+- `POST /api/v1/knowledge/retrieval` — returns `RetrievalResult` with sanitized, cited hits and explicit warnings. Retrieved text is untrusted and instruction-like text is flagged; empty retrieval is reported rather than guessed.
+
+All embeddings and vector access are injected. The default app uses deterministic in-memory adapters and a local hash embedder; it never constructs a Qdrant client or contacts a model provider. See [KNOWLEDGE.md](KNOWLEDGE.md).
+
+## Race engineer explanations (AGENT-001–AGENT-005)
+
+- `POST /api/v1/race-engineer/explanations` — returns `200 OK` with an `AgentResponse`. The request carries a question and optional `comparison_id`, `knowledge_query`, `session_id`, `driver_id`, `channel` and `thread_id`.
+
+`AgentResponse` includes `status` (`answered`, `insufficient_evidence`, `clarification_required`, `rejected`), a plain-language answer, typed `claims`, `citations`, `warnings`, detected `intent`, the original question and explicit prompt/model/tool-manifest versions. Every numeric claim references both an evidence ID and a citation. Unsupported channels, prompt-injection text, tool failures and missing evidence produce typed insufficiency responses with no invented values. Unknown comparisons return `404 NOT_FOUND`.
+
+The endpoint reads stored deterministic `ComparisonResult` data; it never recomputes a metric and has no LLM call. See [RACE_ENGINEER.md](RACE_ENGINEER.md).
+
 ## Local use
 
 ```python

@@ -42,11 +42,11 @@ python3 -m mypy src
 python3 -m pytest tests
 ```
 
-`apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. Health, catalog, ingestion-job and telemetry-comparison routers are wired through injectable application services. No provider client is constructed by default. See [docs/API.md](docs/API.md) for endpoints, the error envelope and the checked-in OpenAPI artifact.
+`apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. Health, catalog, ingestion-job, telemetry-comparison, knowledge and race-engineer routers are wired through injectable application services. No provider, vector-service or LLM client is constructed by default. See [docs/API.md](docs/API.md) for endpoints, the error envelope and the checked-in OpenAPI artifact.
 
 ## Data platform
 
-Provider-neutral ports, DTOs and ingestion components live in `src/apex/data_platform/`. See [docs/DATA_PLATFORM.md](docs/DATA_PLATFORM.md) for the contracts, units and fixture-backed test policy. Telemetry alignment, metrics and comparison contracts are in [docs/TELEMETRY.md](docs/TELEMETRY.md). Provider SDKs are never imported by domain modules, and no live provider access is used by the test suite.
+Provider-neutral ports, DTOs and ingestion components live in `src/apex/data_platform/`. See [docs/DATA_PLATFORM.md](docs/DATA_PLATFORM.md) for the contracts, units and fixture-backed test policy. Telemetry alignment, metrics and comparison contracts are in [docs/TELEMETRY.md](docs/TELEMETRY.md). Engineering ingestion and retrieval are in [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md); the deterministic LangGraph evidence workflow is in [docs/RACE_ENGINEER.md](docs/RACE_ENGINEER.md). Provider SDKs are never imported by domain modules, and no live provider access is used by the test suite.
 
 ## Configuration
 
@@ -89,4 +89,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit convent
 
 ## Status
 
-Stage 0 (repository foundation, FOUND-001–FOUND-008) is complete with recorded evidence in the blueprint. The generated dashboard in `../APEX_IMPLEMENTATION_BLUEPRINT/ROADMAP.md` is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
+Stage 0 (foundation), Stage 1 (data platform), Stage 2 (telemetry and API) and Stage 3 (knowledge and race engineer) are complete with recorded evidence in the blueprint. The generated dashboard in `../APEX_IMPLEMENTATION_BLUEPRINT/ROADMAP.md` is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
