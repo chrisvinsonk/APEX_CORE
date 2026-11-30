@@ -44,6 +44,10 @@ python3 -m pytest tests
 
 `apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. No domain routes, provider clients or persistence are wired yet.
 
+## Data platform
+
+Provider-neutral ports, DTOs and ingestion components live in `src/apex/data_platform/`. See [docs/DATA_PLATFORM.md](docs/DATA_PLATFORM.md) for the contracts, units and fixture-backed test policy. Provider SDKs are never imported by domain modules, and no live provider access is used by the test suite.
+
 ## Configuration
 
 Copy `.env.example` to `.env` for local development; never commit real credentials. Settings are validated by `apex.platform.config.Settings` and cached behind `get_settings()`. LLM access is disabled by default, and live provider access requires explicit opt-in. Use `Settings.safe_dict()` before logging configuration: it masks API keys and URL passwords.
