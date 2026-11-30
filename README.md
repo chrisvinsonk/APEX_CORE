@@ -85,4 +85,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit convent
 
 ## Status
 
-Stage 0 (repository foundation) is in progress. The generated dashboard in the blueprint is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
+Stage 0 (repository foundation, FOUND-001–FOUND-008) is complete with recorded evidence in the blueprint. The generated dashboard in `../APEX_IMPLEMENTATION_BLUEPRINT/ROADMAP.md` is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
