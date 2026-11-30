@@ -39,3 +39,6 @@ fastf1-cache/
 
 # Logs
 *.log
+
+# Local ops artifacts
+backups/

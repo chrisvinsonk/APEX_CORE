@@ -1,0 +1,62 @@
+{
+  "artifact_type": "local_performance_baseline",
+  "dataset": {
+    "mode": "fixture_backed_in_memory",
+    "notes": "TestClient with deterministic fixtures; no network/provider/production data."
+  },
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.13.5"
+  },
+  "measurements": {
+    "catalog.seasons.get": {
+      "avg_ms": 2.591,
+      "max_ms": 8.406,
+      "min_ms": 1.764,
+      "p50_ms": 2.083,
+      "p95_ms": 4.498,
+      "runs": 20.0
+    },
+    "strategy.scenario_create_and_run": {
+      "avg_ms": 10.784,
+      "max_ms": 19.064,
+      "min_ms": 7.441,
+      "p50_ms": 9.22,
+      "p95_ms": 10.317,
+      "runs": 5.0
+    },
+    "telemetry.comparisons.create": {
+      "avg_ms": 3.678,
+      "max_ms": 9.892,
+      "min_ms": 2.46,
+      "p50_ms": 2.926,
+      "p95_ms": 6.313,
+      "runs": 20.0
+    }
+  },
+  "observed_at_epoch_s": 1796048100,
+  "schema_version": "1.0.0",
+  "slo_candidates": {
+    "candidates": [
+      {
+        "name": "catalog_get_p95_ms",
+        "observed": 4.498,
+        "target": 250
+      },
+      {
+        "name": "comparison_create_p95_ms",
+        "observed": 6.313,
+        "target": 500
+      },
+      {
+        "name": "strategy_run_p95_ms",
+        "observed": 10.317,
+        "target": 1500
+      }
+    ],
+    "disclaimer": "Candidates are local fixture observations, not production SLO commitments.",
+    "status": "provisional_local_dev_only"
+  }
+}

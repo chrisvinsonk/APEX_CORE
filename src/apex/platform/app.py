@@ -15,12 +15,16 @@ from apex.platform.api.errors import install_error_handlers
 from apex.platform.api.ingestions import create_ingestion_router
 from apex.platform.api.knowledge import create_knowledge_router
 from apex.platform.api.race_engineer import create_race_engineer_router
+from apex.platform.api.reports import create_report_router
 from apex.platform.api.strategy import create_strategy_router
+from apex.platform.auth import AuthMiddleware
 from apex.platform.config import APP_NAME, get_settings
 from apex.platform.dependencies import ApiDependencies
 from apex.platform.health import create_health_router
 from apex.platform.jobs import IngestionJobService
 from apex.platform.logging import CorrelationIdMiddleware, configure_logging
+from apex.platform.observability import MetricsMiddleware, MetricsRegistry, metrics_payload
+from apex.platform.rate_limit import RateLimitMiddleware
 from apex.platform.services.catalog import CatalogService
 from apex.platform.services.comparisons import ComparisonService
 from apex.platform.services.knowledge import KnowledgeApplicationService
@@ -37,10 +41,16 @@ def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
     """
     instance = FastAPI(title=APP_NAME, version=__version__)
     settings = get_settings()
+    deps = dependencies or ApiDependencies()
+    metrics = deps.metrics if deps.metrics is not None else MetricsRegistry()
     instance.state.settings = settings
-    instance.state.api_dependencies = dependencies or ApiDependencies()
+    instance.state.api_dependencies = deps
+    instance.state.metrics = metrics
     configure_logging(settings)
     install_error_handlers(instance)
+    instance.add_middleware(RateLimitMiddleware, settings=settings)
+    instance.add_middleware(AuthMiddleware, settings=settings)
+    instance.add_middleware(MetricsMiddleware, registry=metrics)
     instance.add_middleware(CorrelationIdMiddleware)
     instance.include_router(create_health_router())
 
@@ -99,6 +109,21 @@ def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
     instance.include_router(create_knowledge_router(knowledge_service))
     instance.include_router(create_race_engineer_router(engineer_service))
     instance.include_router(create_strategy_router(strategy_service))
+    instance.include_router(
+        create_report_router(
+            instance.state.comparison_service,
+            engineer_service,
+            strategy_service,
+        )
+    )
+
+    @instance.get("/api/v1/ops/metrics", tags=["ops"])
+    def get_metrics() -> dict[str, object]:
+        if not settings.metrics_enabled:
+            from apex.platform.api.errors import ApiError, ErrorCode
+            raise ApiError(ErrorCode.NOT_FOUND, "metrics disabled", 404, {})
+        return metrics_payload(metrics)
+
     return instance
 
 

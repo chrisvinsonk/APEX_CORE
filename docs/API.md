@@ -60,6 +60,11 @@ The endpoint reads stored deterministic `ComparisonResult` data; it never recomp
 
 All numeric results are deterministic functions of typed inputs. Observed historical rows are never confused with simulated/counterfactual outputs. Monte Carlo uses a seeded RNG and common random numbers for pairwise comparisons. Strategy repositories are injected ports; the default in-memory stores are local-development only while ADR-004 remains Proposed. See [STRATEGY_SIMULATOR.md](STRATEGY_SIMULATOR.md).
 
+## Reports and operations (INTEG-003, OPS-001)
+
+- `POST /api/v1/reports/export` — exports a deterministic report for a comparison and/or strategy run. Response includes provenance, assumptions, and referenced payloads; no values are fabricated.
+- `GET /api/v1/ops/metrics` — returns sanitized in-memory request/span counters and duration summaries when `METRICS_ENABLED=true`. Returns `NOT_FOUND` when metrics are disabled.
+
 ## Local use
 
 ```python

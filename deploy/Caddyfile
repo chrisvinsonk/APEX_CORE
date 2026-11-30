@@ -1,0 +1,25 @@
+:80 {
+  encode gzip
+  handle /api/* {
+    reverse_proxy api:8000
+  }
+  handle /health/* {
+    reverse_proxy api:8000
+  }
+  handle /openapi.json {
+    reverse_proxy api:8000
+  }
+  handle /docs* {
+    reverse_proxy api:8000
+  }
+  handle {
+    root * /srv/web
+    try_files {path} /index.html
+    file_server
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy no-referrer
+  }
+}

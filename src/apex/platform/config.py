@@ -81,6 +81,15 @@ class Settings(BaseSettings):
     strategy_max_candidates: int = Field(default=50, ge=1, le=500)
     strategy_default_simulation_count: int = Field(default=200, ge=1, le=2000)
     strategy_default_seed: int = Field(default=42, ge=0, le=2**31 - 1)
+    auth_enabled: bool = False
+    auth_api_token: SecretStr = SecretStr("")
+    auth_role: str = "viewer"
+    rate_limit_enabled: bool = False
+    rate_limit_requests_per_window: int = Field(default=120, ge=1, le=10_000)
+    rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
+    simulation_quota_per_window: int = Field(default=20, ge=1, le=10_000)
+    simulation_quota_window_seconds: int = Field(default=60, ge=1, le=3600)
+    metrics_enabled: bool = True
 
     @model_validator(mode="after")
     def validate_knowledge_configuration(self) -> Settings:
@@ -103,6 +112,14 @@ class Settings(BaseSettings):
             raise ValueError("LLM_MODEL is required when LLM_PROVIDER is enabled")
         return self
 
+    @model_validator(mode="after")
+    def validate_auth_configuration(self) -> Settings:
+        if self.auth_enabled and not self.auth_api_token.get_secret_value():
+            raise ValueError("AUTH_API_TOKEN is required when AUTH_ENABLED is true")
+        if self.auth_role not in {"viewer", "editor", "admin"}:
+            raise ValueError("AUTH_ROLE must be viewer, editor or admin")
+        return self
+
     @property
     def is_production(self) -> bool:
         return self.app_env is AppEnvironment.PRODUCTION
@@ -111,6 +128,9 @@ class Settings(BaseSettings):
         """Return settings with credential material redacted."""
         values: dict[str, object] = self.model_dump()
         values["llm_api_key"] = "***" if self.llm_api_key.get_secret_value() else ""
+        values["auth_api_token"] = (
+            "***" if self.auth_api_token.get_secret_value() else ""
+        )
         values["database_url"] = _redact_url(self.database_url)
         values["redis_url"] = _redact_url(self.redis_url)
         return values

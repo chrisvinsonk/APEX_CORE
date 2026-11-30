@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from apex.data_platform.persistence import CanonicalRepositoryPort
 from apex.knowledge.contracts import DocumentRepositoryPort, EmbeddingPort, VectorStorePort
 from apex.platform.jobs import IngestorPort
+from apex.platform.observability import MetricsRegistry
 from apex.strategy_simulator.contracts import (
     StrategyRunRepositoryPort,
     StrategyScenarioRepositoryPort,
@@ -31,3 +32,4 @@ class ApiDependencies:
     embedding: EmbeddingPort | None = None
     strategy_scenario_repository: StrategyScenarioRepositoryPort | None = None
     strategy_run_repository: StrategyRunRepositoryPort | None = None
+    metrics: MetricsRegistry | None = None
