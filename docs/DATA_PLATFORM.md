@@ -13,6 +13,10 @@ The data platform lives in `apex.data_platform`. It owns provider adapters, cano
 
 Adapters are injected into orchestration code, so tests use fake clients and committed fixtures. No live provider access, credential or sponsored feature is required to run the suite.
 
+## Canonical schemas (DATA-004)
+
+`apex.data_platform.canonical` defines versioned Pydantic models for Season, Meeting, Session, Driver, Team, Lap, TelemetrySample, WeatherSample, PitStop, Stint, RaceControlEvent and DataIngestionRun. Every source-backed row has deterministic `id`, `schema_version`, `classification` (`observed`/`normalized`/`derived`/`estimated`/`simulated`), `provenance` (provider, provider key, source timestamp, ingestion run, raw payload ref, mapping version) and `quality_flags`. Units are encoded in field names (seconds, km/h, metres, Celsius, percent). `Metric` is the envelope for later derived values: `value`, `unit`, `method_version`, `source_refs`, `quality_flags` and optional uncertainty. Simulation entities are owned by the strategy stage and are not defined here.
+
 ## FastF1 catalog adapter (DATA-002)
 
 `apex.data_platform.fastf1.FastF1CatalogAdapter` implements `SessionCatalogPort` against a narrow `FastF1Client` protocol (`get_events`, `get_sessions`, `get_drivers`). Stable keys use `<year>-<event-slug>` for meetings and `<meeting-key>-<session-slug>` for sessions. Timezone-naive source dates are ignored with a warning rather than assumed to be UTC; missing rows are skipped with warnings and `partial=True`. Client timeouts/connection errors map to `ProviderTransientError`, other failures to `ProviderPermanentError`.
