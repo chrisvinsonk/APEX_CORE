@@ -1,0 +1,36 @@
+[
+  {
+    "lap_number": 12,
+    "source_ref": "openf1:lap:12",
+    "session_ref": "openf1:session:9001",
+    "config_ref": "monza-2026-v1",
+    "lap_time_s": 92.0,
+    "sector1_s": 24.0,
+    "sector2_s": 34.0,
+    "sector3_s": 34.0,
+    "compound": "SOFT"
+  },
+  {
+    "lap_number": 13,
+    "source_ref": "openf1:lap:13",
+    "session_ref": "openf1:session:9001",
+    "config_ref": "monza-2026-v1",
+    "lap_time_s": 91.5,
+    "sector1_s": 23.5,
+    "sector2_s": 34.0,
+    "sector3_s": 34.0,
+    "compound": "SOFT"
+  },
+  {
+    "lap_number": 14,
+    "source_ref": "openf1:lap:14",
+    "session_ref": "openf1:session:9001",
+    "config_ref": "monza-2026-v1",
+    "lap_time_s": 95.0,
+    "sector1_s": 26.0,
+    "sector2_s": 35.0,
+    "sector3_s": 34.0,
+    "compound": "SOFT",
+    "is_pit_in": true
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "12": [
+    {"timestamp_utc": "2026-09-06T14:00:00Z", "source_ref": "openf1:telemetry:12:0", "speed_kph": 280.0, "throttle_pct": 100.0, "brake_pct": 0.0, "rpm": 12000.0, "gear": 8},
+    {"timestamp_utc": "2026-09-06T14:00:01Z", "source_ref": "openf1:telemetry:12:1", "speed_kph": 250.0, "throttle_pct": 40.0, "brake_pct": 60.0, "rpm": 11000.0, "gear": 7},
+    {"timestamp_utc": "2026-09-06T14:00:02Z", "source_ref": "openf1:telemetry:12:2", "speed_kph": 200.0, "throttle_pct": 0.0, "brake_pct": 100.0, "rpm": 9000.0, "gear": 5},
+    {"timestamp_utc": "2026-09-06T14:00:03Z", "source_ref": "openf1:telemetry:12:3", "speed_kph": 180.0, "throttle_pct": 0.0, "brake_pct": 100.0, "rpm": 8000.0, "gear": 4},
+    {"timestamp_utc": "2026-09-06T14:00:04Z", "source_ref": "openf1:telemetry:12:4", "speed_kph": 220.0, "throttle_pct": 60.0, "brake_pct": 20.0, "rpm": 10000.0, "gear": 6},
+    {"timestamp_utc": "2026-09-06T14:00:05Z", "source_ref": "openf1:telemetry:12:5", "speed_kph": 260.0, "throttle_pct": 100.0, "brake_pct": 0.0, "rpm": 11500.0, "gear": 8}
+  ],
+  "13": [
+    {"timestamp_utc": "2026-09-06T14:01:00Z", "source_ref": "openf1:telemetry:13:0", "speed_kph": 283.0, "throttle_pct": 100.0, "brake_pct": 0.0, "rpm": 12000.0, "gear": 8},
+    {"timestamp_utc": "2026-09-06T14:01:01Z", "source_ref": "openf1:telemetry:13:1", "speed_kph": 253.0, "throttle_pct": 40.0, "brake_pct": 60.0, "rpm": 11000.0, "gear": 7},
+    {"timestamp_utc": "2026-09-06T14:01:02Z", "source_ref": "openf1:telemetry:13:2", "speed_kph": 203.0, "throttle_pct": 0.0, "brake_pct": 100.0, "rpm": 9000.0, "gear": 5},
+    {"timestamp_utc": "2026-09-06T14:01:03Z", "source_ref": "openf1:telemetry:13:3", "speed_kph": 183.0, "throttle_pct": 0.0, "brake_pct": 100.0, "rpm": 8000.0, "gear": 4},
+    {"timestamp_utc": "2026-09-06T14:01:04Z", "source_ref": "openf1:telemetry:13:4", "speed_kph": 223.0, "throttle_pct": 60.0, "brake_pct": 20.0, "rpm": 10000.0, "gear": 6},
+    {"timestamp_utc": "2026-09-06T14:01:05Z", "source_ref": "openf1:telemetry:13:5", "speed_kph": 263.0, "throttle_pct": 100.0, "brake_pct": 0.0, "rpm": 11500.0, "gear": 8}
+  ]
+}

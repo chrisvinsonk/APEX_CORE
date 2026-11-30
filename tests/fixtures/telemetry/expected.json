@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "grid": {
+    "mode": "elapsed_time",
+    "resolution": 1.0,
+    "coordinates": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+  },
+  "reference_speeds_kph": [280.0, 250.0, 200.0, 180.0, 220.0, 260.0],
+  "comparison_speeds_kph": [283.0, 253.0, 203.0, 183.0, 223.0, 263.0],
+  "deltas": {
+    "lap_time_s": -0.5,
+    "sector1_s": -0.5,
+    "sector2_s": 0.0,
+    "sector3_s": 0.0,
+    "speed_kph": 3.0,
+    "coverage_pct": 100.0,
+    "sample_gap_max_s": 1.0
+  },
+  "corner": {
+    "corner_id": "t1",
+    "source": "calibrated",
+    "config_version": "monza-2026-v1",
+    "entry_speed_kph": 253.0,
+    "min_speed_kph": 183.0,
+    "exit_speed_kph": 183.0,
+    "braking_onset_s": 0.0,
+    "throttle_pickup_s": null,
+    "corner_time_s": 2.0,
+    "time_delta_s": 0.0,
+    "speed_delta_at_exit_kph": 3.0
+  },
+  "rejected_lap": {"lap_number": 14, "reason": "pit lap"}
+}
