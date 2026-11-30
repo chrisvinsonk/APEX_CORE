@@ -1,0 +1,144 @@
+{
+  "backtest": {
+    "baselines": [
+      {
+        "absolute_error_s": 48.2,
+        "name": "fixed_1_stop",
+        "observed_remaining_s": 621.9,
+        "predicted_remaining_s": 573.7,
+        "uses_future_information": false,
+        "warnings": []
+      },
+      {
+        "absolute_error_s": null,
+        "name": "fixed_2_stop",
+        "observed_remaining_s": 621.9,
+        "predicted_remaining_s": null,
+        "uses_future_information": false,
+        "warnings": [
+          "BASELINE_CANDIDATE_NOT_AVAILABLE"
+        ]
+      },
+      {
+        "absolute_error_s": 48.2,
+        "name": "naive_constant_degradation",
+        "observed_remaining_s": 621.9,
+        "predicted_remaining_s": 573.7,
+        "uses_future_information": false,
+        "warnings": [
+          "CONSTANT_DEGRADATION_IS_A_BASELINE_ONLY"
+        ]
+      },
+      {
+        "absolute_error_s": 0.0,
+        "name": "historical_replay_hindsight",
+        "observed_remaining_s": 621.9,
+        "predicted_remaining_s": 621.9,
+        "uses_future_information": true,
+        "warnings": [
+          "HINDSIGHT_NOT_DEPLOYABLE"
+        ]
+      }
+    ],
+    "cutoff_lap": 6,
+    "fit_dataset_sha256": "b330d56f49b2bbe57f770ee89493434e7dfd52f1c098cc6b3924d21a58ab2663",
+    "hindsight_regret_s": 0.0,
+    "interval_covered": false,
+    "leakage_passed": true,
+    "mae_s": 28.558934,
+    "max_input_lap": 6,
+    "model_versions": {
+      "backtest": "time-cutoff-backtest-v1.0.0",
+      "lap_time": "lap-time-linear-v1.0.0",
+      "monte_carlo": "monte-carlo-v1.0.0",
+      "pit_loss": "pit-loss-total-v1.0.0",
+      "race_state": "race-state-v1.0.0",
+      "search": "grid-search-v1.0.0",
+      "simulation": "stint-simulation-v1.0.0",
+      "tyre_degradation": "tyre-degradation-linear-v1.0.0"
+    },
+    "observation_kind": "estimated",
+    "observed_remaining_s": 621.9,
+    "rank_correlation": null,
+    "scenario_id": "strat-fixture-1",
+    "schema_version": "1.0.0",
+    "selected_prediction": {
+      "ci_high_s": 618.147221,
+      "ci_low_s": 568.534911,
+      "count": 8,
+      "max_s": 643.747253,
+      "mean_s": 593.341066,
+      "median_s": 596.938582,
+      "min_s": 521.035571,
+      "p05_s": 537.052444,
+      "p25_s": 580.544051,
+      "p75_s": 611.314599,
+      "p95_s": 639.491319,
+      "stdev_s": 35.797143
+    },
+    "warnings": [
+      "PREDICTION_USED_ONLY_CUTOFF_EVIDENCE",
+      "HISTORICAL_OUTCOME_IS_NOT_A_COUNTERFACTUAL",
+      "RANK_CORRELATION_NOT_AVAILABLE_WITHOUT_MULTIPLE_OBSERVED_CANDIDATES"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "deterministic_reproducibility",
+      "details": {
+        "total_time_s": 1136.05
+      },
+      "passed": true
+    },
+    {
+      "case_id": "state_invariants",
+      "details": {
+        "final_lap": 13
+      },
+      "passed": true
+    },
+    {
+      "case_id": "monte_carlo_distributions",
+      "details": {
+        "candidate_count": 1
+      },
+      "passed": true
+    },
+    {
+      "case_id": "backtest_leakage_guard",
+      "details": {
+        "max_input_lap": 6
+      },
+      "passed": true
+    },
+    {
+      "case_id": "backtest_baselines_present",
+      "details": {
+        "baselines": [
+          "fixed_1_stop",
+          "fixed_2_stop",
+          "naive_constant_degradation",
+          "historical_replay_hindsight"
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "dataset_sha256": "8384d93a02dd2af589c41e2f058c18a995a9d6a96a4c78184d658edf16167b22",
+  "model_versions": {
+    "backtest": "time-cutoff-backtest-v1.0.0",
+    "lap_time": "lap-time-linear-v1.0.0",
+    "monte_carlo": "monte-carlo-v1.0.0",
+    "pit_loss": "pit-loss-total-v1.0.0",
+    "race_state": "race-state-v1.0.0",
+    "search": "grid-search-v1.0.0",
+    "simulation": "stint-simulation-v1.0.0",
+    "tyre_degradation": "tyre-degradation-linear-v1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "summary": {
+    "cases": 5,
+    "failed": 0,
+    "passed": 5
+  }
+}

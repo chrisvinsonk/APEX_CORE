@@ -210,6 +210,238 @@
         "title": "AlignmentMode",
         "type": "string"
       },
+      "BacktestBaseline": {
+        "additionalProperties": false,
+        "properties": {
+          "absolute_error_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Absolute Error S"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "observed_remaining_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Remaining S"
+          },
+          "predicted_remaining_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predicted Remaining S"
+          },
+          "uses_future_information": {
+            "default": false,
+            "title": "Uses Future Information",
+            "type": "boolean"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "BacktestBaseline",
+        "type": "object"
+      },
+      "BacktestReport": {
+        "additionalProperties": false,
+        "properties": {
+          "baselines": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/BacktestBaseline"
+            },
+            "title": "Baselines",
+            "type": "array"
+          },
+          "cutoff_lap": {
+            "minimum": 1.0,
+            "title": "Cutoff Lap",
+            "type": "integer"
+          },
+          "fit_dataset_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Fit Dataset Sha256",
+            "type": "string"
+          },
+          "hindsight_regret_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hindsight Regret S"
+          },
+          "interval_covered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Interval Covered"
+          },
+          "leakage_passed": {
+            "title": "Leakage Passed",
+            "type": "boolean"
+          },
+          "mae_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mae S"
+          },
+          "max_input_lap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Input Lap"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "observation_kind": {
+            "$ref": "#/components/schemas/ObservationKind",
+            "default": "observed"
+          },
+          "observed_remaining_s": {
+            "exclusiveMinimum": 0.0,
+            "title": "Observed Remaining S",
+            "type": "number"
+          },
+          "rank_correlation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Correlation"
+          },
+          "scenario_id": {
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "selected_prediction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DistributionSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "cutoff_lap",
+          "fit_dataset_sha256",
+          "leakage_passed",
+          "observed_remaining_s"
+        ],
+        "title": "BacktestReport",
+        "type": "object"
+      },
+      "CandidateScore": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "$ref": "#/components/schemas/StrategyCandidate"
+          },
+          "rank": {
+            "minimum": 1.0,
+            "title": "Rank",
+            "type": "integer"
+          },
+          "total_time_s": {
+            "exclusiveMinimum": 0.0,
+            "title": "Total Time S",
+            "type": "number"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "candidate",
+          "total_time_s",
+          "rank"
+        ],
+        "title": "CandidateScore",
+        "type": "object"
+      },
       "ChannelTrace": {
         "additionalProperties": false,
         "description": "Values on an alignment grid with an explicit validity mask.",
@@ -627,6 +859,17 @@
         "title": "ComparisonStatus",
         "type": "string"
       },
+      "Compound": {
+        "enum": [
+          "soft",
+          "medium",
+          "hard",
+          "intermediate",
+          "wet"
+        ],
+        "title": "Compound",
+        "type": "string"
+      },
       "CornerConfiguration": {
         "additionalProperties": false,
         "properties": {
@@ -875,6 +1118,77 @@
         "title": "DependencyStatus",
         "type": "string"
       },
+      "DistributionSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "ci_high_s": {
+            "title": "Ci High S",
+            "type": "number"
+          },
+          "ci_low_s": {
+            "title": "Ci Low S",
+            "type": "number"
+          },
+          "count": {
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "max_s": {
+            "title": "Max S",
+            "type": "number"
+          },
+          "mean_s": {
+            "title": "Mean S",
+            "type": "number"
+          },
+          "median_s": {
+            "title": "Median S",
+            "type": "number"
+          },
+          "min_s": {
+            "title": "Min S",
+            "type": "number"
+          },
+          "p05_s": {
+            "title": "P05 S",
+            "type": "number"
+          },
+          "p25_s": {
+            "title": "P25 S",
+            "type": "number"
+          },
+          "p75_s": {
+            "title": "P75 S",
+            "type": "number"
+          },
+          "p95_s": {
+            "title": "P95 S",
+            "type": "number"
+          },
+          "stdev_s": {
+            "minimum": 0.0,
+            "title": "Stdev S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "count",
+          "mean_s",
+          "median_s",
+          "stdev_s",
+          "min_s",
+          "max_s",
+          "p05_s",
+          "p25_s",
+          "p75_s",
+          "p95_s",
+          "ci_low_s",
+          "ci_high_s"
+        ],
+        "title": "DistributionSummary",
+        "type": "object"
+      },
       "ErrorCode": {
         "enum": [
           "VALIDATION_ERROR",
@@ -919,6 +1233,19 @@
         ],
         "title": "ErrorEnvelope",
         "type": "object"
+      },
+      "EventType": {
+        "enum": [
+          "weather_change",
+          "race_control_start",
+          "race_control_end",
+          "pit_entry",
+          "pit_stop",
+          "pit_exit",
+          "lap_completed"
+        ],
+        "title": "EventType",
+        "type": "string"
       },
       "ExplanationRequest": {
         "additionalProperties": false,
@@ -1580,6 +1907,149 @@
         "title": "Metric",
         "type": "object"
       },
+      "MonteCarloResult": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_distributions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DistributionSummary"
+            },
+            "title": "Candidate Distributions",
+            "type": "object"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "observation_kind": {
+            "$ref": "#/components/schemas/ObservationKind",
+            "default": "simulated"
+          },
+          "pairwise_win_probability": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Pairwise Win Probability",
+            "type": "object"
+          },
+          "run_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scenario_snapshot_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Scenario Snapshot Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "sensitivity_s": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "title": "Sensitivity S",
+            "type": "object"
+          },
+          "trial_total_times_s": {
+            "additionalProperties": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "title": "Trial Total Times S",
+            "type": "object"
+          },
+          "trials": {
+            "minimum": 1.0,
+            "title": "Trials",
+            "type": "integer"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "scenario_id",
+          "scenario_snapshot_sha256",
+          "seed",
+          "trials"
+        ],
+        "title": "MonteCarloResult",
+        "type": "object"
+      },
+      "NeutralizationWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "end_lap": {
+            "minimum": 1.0,
+            "title": "End Lap",
+            "type": "integer"
+          },
+          "pit_loss_multiplier": {
+            "default": 1.0,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Pit Loss Multiplier",
+            "type": "number"
+          },
+          "start_lap": {
+            "minimum": 1.0,
+            "title": "Start Lap",
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/RaceControlState",
+            "default": "safety_car"
+          }
+        },
+        "required": [
+          "start_lap",
+          "end_lap"
+        ],
+        "title": "NeutralizationWindow",
+        "type": "object"
+      },
+      "ObservationKind": {
+        "enum": [
+          "observed",
+          "estimated",
+          "simulated",
+          "counterfactual",
+          "hindsight"
+        ],
+        "title": "ObservationKind",
+        "type": "string"
+      },
       "Page_Meeting_": {
         "additionalProperties": false,
         "properties": {
@@ -1685,6 +2155,50 @@
         "title": "Page[Session]",
         "type": "object"
       },
+      "PitStopPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "compound": {
+            "$ref": "#/components/schemas/Compound"
+          },
+          "lap": {
+            "minimum": 1.0,
+            "title": "Lap",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lap",
+          "compound"
+        ],
+        "title": "PitStopPlan",
+        "type": "object"
+      },
+      "PitWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "compound": {
+            "$ref": "#/components/schemas/Compound"
+          },
+          "end_lap": {
+            "minimum": 1.0,
+            "title": "End Lap",
+            "type": "integer"
+          },
+          "start_lap": {
+            "minimum": 1.0,
+            "title": "Start Lap",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start_lap",
+          "end_lap",
+          "compound"
+        ],
+        "title": "PitWindow",
+        "type": "object"
+      },
       "Provenance": {
         "additionalProperties": false,
         "description": "Source lineage for a normalized or observed canonical row.",
@@ -1776,6 +2290,121 @@
         ],
         "title": "QualityFlag",
         "type": "string"
+      },
+      "RaceControlState": {
+        "enum": [
+          "green",
+          "safety_car",
+          "vsc"
+        ],
+        "title": "RaceControlState",
+        "type": "string"
+      },
+      "RaceEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "default": "",
+            "maxLength": 300,
+            "title": "Detail",
+            "type": "string"
+          },
+          "event_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Event Id",
+            "type": "string"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "lap": {
+            "minimum": 1.0,
+            "title": "Lap",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "lap"
+        ],
+        "title": "RaceEvent",
+        "type": "object"
+      },
+      "RaceState": {
+        "additionalProperties": false,
+        "properties": {
+          "compound": {
+            "$ref": "#/components/schemas/Compound"
+          },
+          "driver_id": {
+            "minLength": 1,
+            "title": "Driver Id",
+            "type": "string"
+          },
+          "elapsed_s": {
+            "minimum": 0.0,
+            "title": "Elapsed S",
+            "type": "number"
+          },
+          "grid_size": {
+            "minimum": 1.0,
+            "title": "Grid Size",
+            "type": "integer"
+          },
+          "in_pit": {
+            "default": false,
+            "title": "In Pit",
+            "type": "boolean"
+          },
+          "lap": {
+            "minimum": 1.0,
+            "title": "Lap",
+            "type": "integer"
+          },
+          "pit_stops": {
+            "minimum": 0.0,
+            "title": "Pit Stops",
+            "type": "integer"
+          },
+          "position": {
+            "minimum": 1.0,
+            "title": "Position",
+            "type": "integer"
+          },
+          "race_control": {
+            "$ref": "#/components/schemas/RaceControlState",
+            "default": "green"
+          },
+          "total_laps": {
+            "minimum": 1.0,
+            "title": "Total Laps",
+            "type": "integer"
+          },
+          "tyre_age_laps": {
+            "minimum": 0.0,
+            "title": "Tyre Age Laps",
+            "type": "integer"
+          },
+          "weather": {
+            "$ref": "#/components/schemas/WeatherCondition",
+            "default": "dry"
+          }
+        },
+        "required": [
+          "lap",
+          "total_laps",
+          "elapsed_s",
+          "driver_id",
+          "compound",
+          "tyre_age_laps",
+          "pit_stops",
+          "position",
+          "grid_size"
+        ],
+        "title": "RaceState",
+        "type": "object"
       },
       "RawDocument": {
         "additionalProperties": false,
@@ -2058,6 +2687,14 @@
         "title": "RetrievalResult",
         "type": "object"
       },
+      "RunMode": {
+        "enum": [
+          "deterministic",
+          "monte_carlo"
+        ],
+        "title": "RunMode",
+        "type": "string"
+      },
       "SampleRow": {
         "additionalProperties": false,
         "description": "One observed telemetry sample with explicit, optional channels.",
@@ -2197,6 +2834,77 @@
           "source_ref"
         ],
         "title": "SampleRow",
+        "type": "object"
+      },
+      "SearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "candidates_evaluated": {
+            "minimum": 0.0,
+            "title": "Candidates Evaluated",
+            "type": "integer"
+          },
+          "claim_boundary": {
+            "default": "ranking is valid only inside the generated candidate space",
+            "title": "Claim Boundary",
+            "type": "string"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "observation_kind": {
+            "$ref": "#/components/schemas/ObservationKind",
+            "default": "counterfactual"
+          },
+          "scenario_id": {
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scenario_snapshot_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Scenario Snapshot Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "scores": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CandidateScore"
+            },
+            "title": "Scores",
+            "type": "array"
+          },
+          "seed": {
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "scenario_snapshot_sha256",
+          "seed",
+          "candidates_evaluated"
+        ],
+        "title": "SearchResult",
         "type": "object"
       },
       "Season": {
@@ -2348,6 +3056,1004 @@
         "title": "SessionStatus",
         "type": "string"
       },
+      "SimulationResult": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "events": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RaceEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "final_state": {
+            "$ref": "#/components/schemas/RaceState"
+          },
+          "invariants_passed": {
+            "default": true,
+            "title": "Invariants Passed",
+            "type": "boolean"
+          },
+          "lap_times_s": {
+            "default": [],
+            "items": {
+              "type": "number"
+            },
+            "title": "Lap Times S",
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/RunMode"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "observation_kind": {
+            "$ref": "#/components/schemas/ObservationKind",
+            "default": "simulated"
+          },
+          "run_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scenario_snapshot_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Scenario Snapshot Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "total_time_s": {
+            "exclusiveMinimum": 0.0,
+            "title": "Total Time S",
+            "type": "number"
+          },
+          "trial_index": {
+            "minimum": 0.0,
+            "title": "Trial Index",
+            "type": "integer"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "scenario_id",
+          "scenario_snapshot_sha256",
+          "candidate_id",
+          "mode",
+          "seed",
+          "trial_index",
+          "final_state",
+          "total_time_s"
+        ],
+        "title": "SimulationResult",
+        "type": "object"
+      },
+      "StrategyBacktestCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cutoff_at": {
+            "format": "date-time",
+            "title": "Cutoff At",
+            "type": "string"
+          },
+          "cutoff_lap": {
+            "minimum": 1.0,
+            "title": "Cutoff Lap",
+            "type": "integer"
+          },
+          "observed_remaining_s": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100000.0,
+            "title": "Observed Remaining S",
+            "type": "number"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "cutoff_lap",
+          "cutoff_at",
+          "observed_remaining_s"
+        ],
+        "title": "StrategyBacktestCreateRequest",
+        "type": "object"
+      },
+      "StrategyCandidate": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Candidate Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "stops": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PitStopPlan"
+            },
+            "title": "Stops",
+            "type": "array"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "label"
+        ],
+        "title": "StrategyCandidate",
+        "type": "object"
+      },
+      "StrategyRunCreateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate_id": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Id"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/RunMode"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "mode"
+        ],
+        "title": "StrategyRunCreateRequest",
+        "type": "object"
+      },
+      "StrategyRunRecord": {
+        "additionalProperties": false,
+        "properties": {
+          "deterministic_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SimulationResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/RunMode"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "monte_carlo_result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MonteCarloResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Run Id",
+            "type": "string"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "scenario_snapshot_sha256": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Scenario Snapshot Sha256",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "warnings": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "scenario_id",
+          "scenario_snapshot_sha256",
+          "mode",
+          "seed"
+        ],
+        "title": "StrategyRunRecord",
+        "type": "object"
+      },
+      "StrategyScenario-Input": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_stop_counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Allowed Stop Counts",
+            "type": "array"
+          },
+          "assumptions": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "available_compounds": {
+            "items": {
+              "$ref": "#/components/schemas/Compound"
+            },
+            "minItems": 1,
+            "title": "Available Compounds",
+            "type": "array"
+          },
+          "base_pace_s": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 600.0,
+            "title": "Base Pace S",
+            "type": "number"
+          },
+          "compound_offsets_s": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Compound Offsets S",
+            "type": "object"
+          },
+          "degradation_sigma_pct": {
+            "default": 0.15,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Degradation Sigma Pct",
+            "type": "number"
+          },
+          "driver_id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Driver Id",
+            "type": "string"
+          },
+          "grid_size": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Grid Size",
+            "type": "integer"
+          },
+          "initial_compound": {
+            "$ref": "#/components/schemas/Compound",
+            "default": "medium"
+          },
+          "max_candidates": {
+            "default": 50,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Max Candidates",
+            "type": "integer"
+          },
+          "max_stint_laps": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Stint Laps",
+            "type": "integer"
+          },
+          "min_stint_laps": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Min Stint Laps",
+            "type": "integer"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "neutralization_duration_laps": {
+            "default": [
+              1,
+              3
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Neutralization Duration Laps",
+            "type": "array"
+          },
+          "neutralization_pit_loss_jitter_pct": {
+            "default": 0.1,
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Neutralization Pit Loss Jitter Pct",
+            "type": "number"
+          },
+          "neutralization_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/NeutralizationWindow"
+            },
+            "title": "Neutralization Windows",
+            "type": "array"
+          },
+          "pace_sigma_s": {
+            "default": 0.15,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Pace Sigma S",
+            "type": "number"
+          },
+          "pit_loss_lane_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Lane S"
+          },
+          "pit_loss_override_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Override S"
+          },
+          "pit_loss_sigma_s": {
+            "default": 0.4,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Pit Loss Sigma S",
+            "type": "number"
+          },
+          "pit_loss_stationary_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Stationary S"
+          },
+          "pit_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PitWindow"
+            },
+            "title": "Pit Windows",
+            "type": "array"
+          },
+          "race_length_laps": {
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Race Length Laps",
+            "type": "integer"
+          },
+          "safety_car_pace_multiplier": {
+            "default": 0.72,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Safety Car Pace Multiplier",
+            "type": "number"
+          },
+          "safety_car_pit_loss_multiplier": {
+            "default": 0.5,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Safety Car Pit Loss Multiplier",
+            "type": "number"
+          },
+          "safety_car_probability": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Safety Car Probability",
+            "type": "number"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "session_ref": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Session Ref",
+            "type": "string"
+          },
+          "simulation_count": {
+            "default": 200,
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Simulation Count",
+            "type": "integer"
+          },
+          "source_refs": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "starting_position": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Starting Position",
+            "type": "integer"
+          },
+          "track_evolution_s_per_lap": {
+            "default": -0.02,
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Track Evolution S Per Lap",
+            "type": "number"
+          },
+          "traffic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrafficProxy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tyre_slopes_s_per_lap": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Tyre Slopes S Per Lap",
+            "type": "object"
+          },
+          "vsc_pace_multiplier": {
+            "default": 0.88,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Vsc Pace Multiplier",
+            "type": "number"
+          },
+          "vsc_pit_loss_multiplier": {
+            "default": 0.75,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Vsc Pit Loss Multiplier",
+            "type": "number"
+          },
+          "vsc_probability": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Vsc Probability",
+            "type": "number"
+          },
+          "weather_condition": {
+            "$ref": "#/components/schemas/WeatherCondition",
+            "default": "dry"
+          },
+          "weather_pace_multipliers": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Weather Pace Multipliers",
+            "type": "object"
+          },
+          "weather_pace_sigma_pct": {
+            "default": 0.05,
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Weather Pace Sigma Pct",
+            "type": "number"
+          },
+          "weather_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WeatherWindow"
+            },
+            "title": "Weather Windows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "name",
+          "session_ref",
+          "driver_id",
+          "race_length_laps",
+          "starting_position",
+          "grid_size",
+          "available_compounds",
+          "min_stint_laps",
+          "max_stint_laps",
+          "base_pace_s",
+          "seed"
+        ],
+        "title": "StrategyScenario",
+        "type": "object"
+      },
+      "StrategyScenario-Output": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_stop_counts": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Allowed Stop Counts",
+            "type": "array"
+          },
+          "assumptions": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Assumptions",
+            "type": "array"
+          },
+          "available_compounds": {
+            "items": {
+              "$ref": "#/components/schemas/Compound"
+            },
+            "minItems": 1,
+            "title": "Available Compounds",
+            "type": "array"
+          },
+          "base_pace_s": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 600.0,
+            "title": "Base Pace S",
+            "type": "number"
+          },
+          "compound_offsets_s": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Compound Offsets S",
+            "type": "object"
+          },
+          "degradation_sigma_pct": {
+            "default": 0.15,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Degradation Sigma Pct",
+            "type": "number"
+          },
+          "driver_id": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Driver Id",
+            "type": "string"
+          },
+          "grid_size": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Grid Size",
+            "type": "integer"
+          },
+          "initial_compound": {
+            "$ref": "#/components/schemas/Compound",
+            "default": "medium"
+          },
+          "max_candidates": {
+            "default": 50,
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Max Candidates",
+            "type": "integer"
+          },
+          "max_stint_laps": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Max Stint Laps",
+            "type": "integer"
+          },
+          "min_stint_laps": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Min Stint Laps",
+            "type": "integer"
+          },
+          "model_versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "neutralization_duration_laps": {
+            "default": [
+              1,
+              3
+            ],
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Neutralization Duration Laps",
+            "type": "array"
+          },
+          "neutralization_pit_loss_jitter_pct": {
+            "default": 0.1,
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Neutralization Pit Loss Jitter Pct",
+            "type": "number"
+          },
+          "neutralization_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/NeutralizationWindow"
+            },
+            "title": "Neutralization Windows",
+            "type": "array"
+          },
+          "pace_sigma_s": {
+            "default": 0.15,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Pace Sigma S",
+            "type": "number"
+          },
+          "pit_loss_lane_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Lane S"
+          },
+          "pit_loss_override_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Override S"
+          },
+          "pit_loss_sigma_s": {
+            "default": 0.4,
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Pit Loss Sigma S",
+            "type": "number"
+          },
+          "pit_loss_stationary_s": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 120.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Loss Stationary S"
+          },
+          "pit_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PitWindow"
+            },
+            "title": "Pit Windows",
+            "type": "array"
+          },
+          "race_length_laps": {
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Race Length Laps",
+            "type": "integer"
+          },
+          "safety_car_pace_multiplier": {
+            "default": 0.72,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Safety Car Pace Multiplier",
+            "type": "number"
+          },
+          "safety_car_pit_loss_multiplier": {
+            "default": 0.5,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Safety Car Pit Loss Multiplier",
+            "type": "number"
+          },
+          "safety_car_probability": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Safety Car Probability",
+            "type": "number"
+          },
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": "1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "seed": {
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "session_ref": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Session Ref",
+            "type": "string"
+          },
+          "simulation_count": {
+            "default": 200,
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Simulation Count",
+            "type": "integer"
+          },
+          "source_refs": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Source Refs",
+            "type": "array"
+          },
+          "starting_position": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Starting Position",
+            "type": "integer"
+          },
+          "track_evolution_s_per_lap": {
+            "default": -0.02,
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Track Evolution S Per Lap",
+            "type": "number"
+          },
+          "traffic": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrafficProxy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tyre_slopes_s_per_lap": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Tyre Slopes S Per Lap",
+            "type": "object"
+          },
+          "vsc_pace_multiplier": {
+            "default": 0.88,
+            "exclusiveMinimum": 0.0,
+            "maximum": 1.0,
+            "title": "Vsc Pace Multiplier",
+            "type": "number"
+          },
+          "vsc_pit_loss_multiplier": {
+            "default": 0.75,
+            "exclusiveMinimum": 0.0,
+            "maximum": 2.0,
+            "title": "Vsc Pit Loss Multiplier",
+            "type": "number"
+          },
+          "vsc_probability": {
+            "default": 0.1,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Vsc Probability",
+            "type": "number"
+          },
+          "weather_condition": {
+            "$ref": "#/components/schemas/WeatherCondition",
+            "default": "dry"
+          },
+          "weather_pace_multipliers": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Weather Pace Multipliers",
+            "type": "object"
+          },
+          "weather_pace_sigma_pct": {
+            "default": 0.05,
+            "maximum": 0.5,
+            "minimum": 0.0,
+            "title": "Weather Pace Sigma Pct",
+            "type": "number"
+          },
+          "weather_windows": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/WeatherWindow"
+            },
+            "title": "Weather Windows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenario_id",
+          "name",
+          "session_ref",
+          "driver_id",
+          "race_length_laps",
+          "starting_position",
+          "grid_size",
+          "available_compounds",
+          "min_stint_laps",
+          "max_stint_laps",
+          "base_pace_s",
+          "seed"
+        ],
+        "title": "StrategyScenario",
+        "type": "object"
+      },
+      "StrategySearchRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Scenario Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scenario_id"
+        ],
+        "title": "StrategySearchRequest",
+        "type": "object"
+      },
       "TelemetryQualityFlag": {
         "enum": [
           "missing_channel",
@@ -2366,6 +4072,63 @@
         ],
         "title": "TelemetryQualityFlag",
         "type": "string"
+      },
+      "TrafficProxy": {
+        "additionalProperties": false,
+        "properties": {
+          "close_position_threshold": {
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Close Position Threshold",
+            "type": "integer"
+          },
+          "time_loss_s": {
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Time Loss S",
+            "type": "number"
+          }
+        },
+        "required": [
+          "close_position_threshold",
+          "time_loss_s"
+        ],
+        "title": "TrafficProxy",
+        "type": "object"
+      },
+      "WeatherCondition": {
+        "enum": [
+          "dry",
+          "damp",
+          "wet"
+        ],
+        "title": "WeatherCondition",
+        "type": "string"
+      },
+      "WeatherWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "$ref": "#/components/schemas/WeatherCondition"
+          },
+          "end_lap": {
+            "minimum": 1.0,
+            "title": "End Lap",
+            "type": "integer"
+          },
+          "start_lap": {
+            "minimum": 1.0,
+            "title": "Start Lap",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "start_lap",
+          "end_lap",
+          "condition"
+        ],
+        "title": "WeatherWindow",
+        "type": "object"
       }
     }
   },
@@ -3028,6 +4791,434 @@
         "summary": "List Sessions",
         "tags": [
           "catalog"
+        ]
+      }
+    },
+    "/api/v1/strategy/backtests": {
+      "post": {
+        "operationId": "backtest_api_v1_strategy_backtests_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyBacktestCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BacktestReport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Backtest",
+        "tags": [
+          "strategy"
+        ]
+      }
+    },
+    "/api/v1/strategy/runs": {
+      "post": {
+        "operationId": "create_run_api_v1_strategy_runs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyRunCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyRunRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Create Run",
+        "tags": [
+          "strategy"
+        ]
+      }
+    },
+    "/api/v1/strategy/runs/{run_id}": {
+      "get": {
+        "operationId": "get_run_api_v1_strategy_runs__run_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyRunRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Get Run",
+        "tags": [
+          "strategy"
+        ]
+      }
+    },
+    "/api/v1/strategy/scenarios": {
+      "post": {
+        "operationId": "create_scenario_api_v1_strategy_scenarios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategyScenario-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyScenario-Output"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Create Scenario",
+        "tags": [
+          "strategy"
+        ]
+      }
+    },
+    "/api/v1/strategy/scenarios/{scenario_id}": {
+      "get": {
+        "operationId": "get_scenario_api_v1_strategy_scenarios__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StrategyScenario-Output"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Get Scenario",
+        "tags": [
+          "strategy"
+        ]
+      }
+    },
+    "/api/v1/strategy/search": {
+      "post": {
+        "operationId": "search_api_v1_strategy_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StrategySearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Stable error envelope"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request validation failed"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Sanitized internal error"
+          }
+        },
+        "summary": "Search",
+        "tags": [
+          "strategy"
         ]
       }
     },

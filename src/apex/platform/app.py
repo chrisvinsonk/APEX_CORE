@@ -15,6 +15,7 @@ from apex.platform.api.errors import install_error_handlers
 from apex.platform.api.ingestions import create_ingestion_router
 from apex.platform.api.knowledge import create_knowledge_router
 from apex.platform.api.race_engineer import create_race_engineer_router
+from apex.platform.api.strategy import create_strategy_router
 from apex.platform.config import APP_NAME, get_settings
 from apex.platform.dependencies import ApiDependencies
 from apex.platform.health import create_health_router
@@ -24,6 +25,7 @@ from apex.platform.services.catalog import CatalogService
 from apex.platform.services.comparisons import ComparisonService
 from apex.platform.services.knowledge import KnowledgeApplicationService
 from apex.platform.services.race_engineer import RaceEngineerApplicationService
+from apex.platform.services.strategy import StrategyApplicationService
 
 
 def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
@@ -82,11 +84,21 @@ def create_app(dependencies: ApiDependencies | None = None) -> FastAPI:
     )
     instance.state.race_engineer_service = engineer_service
 
+    dependencies = instance.state.api_dependencies
+    strategy_service = StrategyApplicationService(
+        repository,
+        scenario_repository=dependencies.strategy_scenario_repository,
+        run_repository=dependencies.strategy_run_repository,
+        max_candidates=settings.strategy_max_candidates,
+    )
+    instance.state.strategy_service = strategy_service
+
     instance.include_router(create_catalog_router(CatalogService(repository)))
     instance.include_router(create_ingestion_router(instance.state.ingestion_jobs))
     instance.include_router(create_comparison_router(instance.state.comparison_service))
     instance.include_router(create_knowledge_router(knowledge_service))
     instance.include_router(create_race_engineer_router(engineer_service))
+    instance.include_router(create_strategy_router(strategy_service))
     return instance
 
 

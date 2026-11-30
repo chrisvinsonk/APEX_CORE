@@ -78,6 +78,9 @@ class Settings(BaseSettings):
     knowledge_chunk_max_chars: int = Field(default=1200, ge=200, le=8000)
     knowledge_chunk_overlap_chars: int = Field(default=200, ge=0)
     agent_max_tool_calls: int = Field(default=6, ge=1, le=12)
+    strategy_max_candidates: int = Field(default=50, ge=1, le=500)
+    strategy_default_simulation_count: int = Field(default=200, ge=1, le=2000)
+    strategy_default_seed: int = Field(default=42, ge=0, le=2**31 - 1)
 
     @model_validator(mode="after")
     def validate_knowledge_configuration(self) -> Settings:

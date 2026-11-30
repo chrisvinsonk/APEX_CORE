@@ -49,6 +49,17 @@ All embeddings and vector access are injected. The default app uses deterministi
 
 The endpoint reads stored deterministic `ComparisonResult` data; it never recomputes a metric and has no LLM call. See [RACE_ENGINEER.md](RACE_ENGINEER.md).
 
+## Strategy simulator (STRAT-001–STRAT-015)
+
+- `POST /api/v1/strategy/scenarios` — create a versioned `StrategyScenario`; returns `201 Created` with a `Location` header and the immutable scenario snapshot.
+- `GET /api/v1/strategy/scenarios/{scenario_id}` — fetch a stored scenario.
+- `POST /api/v1/strategy/runs` — run `deterministic` or `monte_carlo` mode for a scenario/candidate set; returns `201 Created` with a `StrategyRunRecord` containing model versions, seed, snapshot hash and warnings.
+- `GET /api/v1/strategy/runs/{run_id}` — fetch a stored run record.
+- `POST /api/v1/strategy/search` — rank candidates in the bounded generated candidate space; returns `SearchResult` with an explicit claim boundary.
+- `POST /api/v1/strategy/backtests` — run a time-cutoff backtest; returns `BacktestReport` with leakage guard, selected prediction, baselines and hindsight regret clearly labelled as non-deployable.
+
+All numeric results are deterministic functions of typed inputs. Observed historical rows are never confused with simulated/counterfactual outputs. Monte Carlo uses a seeded RNG and common random numbers for pairwise comparisons. Strategy repositories are injected ports; the default in-memory stores are local-development only while ADR-004 remains Proposed. See [STRATEGY_SIMULATOR.md](STRATEGY_SIMULATOR.md).
+
 ## Local use
 
 ```python

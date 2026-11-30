@@ -89,4 +89,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit convent
 
 ## Status
 
-Stage 0 (foundation), Stage 1 (data platform), Stage 2 (telemetry and API) and Stage 3 (knowledge and race engineer) are complete with recorded evidence in the blueprint. The generated dashboard in `../APEX_IMPLEMENTATION_BLUEPRINT/ROADMAP.md` is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
+Stage 0 (foundation), Stage 1 (data platform), Stage 2 (telemetry and API) and Stage 3 (knowledge and race engineer) are complete with recorded evidence in the blueprint. Stage 4-5 strategy simulator implementation is in progress in this workspace and will only be marked done in the blueprint after the full gate and commit evidence are recorded. The generated dashboard in `../APEX_IMPLEMENTATION_BLUEPRINT/ROADMAP.md` is the authoritative status source; no task is `done` until its acceptance evidence is recorded.

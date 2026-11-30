@@ -1,0 +1,13 @@
+{
+  "session_ref": "openf1:session:9001",
+  "driver_id": "openf1:driver:44",
+  "pit_stops": [
+    {
+      "lap_number": 7,
+      "stationary_duration_s": 2.2,
+      "lane_duration_s": 18.0,
+      "observed_at": "2026-09-06T14:07:00Z",
+      "source_refs": ["fixture:pit:7"]
+    }
+  ]
+}
