@@ -48,6 +48,10 @@ python3 -m pytest tests
 
 Copy `.env.example` to `.env` for local development; never commit real credentials. Settings are validated by `apex.platform.config.Settings` and cached behind `get_settings()`. LLM access is disabled by default, and live provider access requires explicit opt-in. Use `Settings.safe_dict()` before logging configuration: it masks API keys and URL passwords.
 
+## Logging
+
+Request logs are JSON lines with UTC timestamps, level, logger, message and correlation ID. `CorrelationIdMiddleware` accepts a bounded `X-Correlation-ID` header or generates one, echoes it on the response, and binds it for downstream handlers and background work via `bind_correlation_id()`. Logs record only method, path, status and duration — never request bodies, query strings or credential material.
+
 ## Frontend scaffold
 
 The workspace lives in `web/` with React 19, TypeScript strict mode, Vite 8 and Vitest. From the repository root:
