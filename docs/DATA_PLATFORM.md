@@ -12,3 +12,9 @@ The data platform lives in `apex.data_platform`. It owns provider adapters, cano
 - Units follow `docs/02_domain/UNITS_AND_SEMANTICS.md` in the blueprint: speed km/h, distance metres, time seconds, temperature Celsius, throttle/brake percentage, lap time seconds as a number.
 
 Adapters are injected into orchestration code, so tests use fake clients and committed fixtures. No live provider access, credential or sponsored feature is required to run the suite.
+
+## FastF1 catalog adapter (DATA-002)
+
+`apex.data_platform.fastf1.FastF1CatalogAdapter` implements `SessionCatalogPort` against a narrow `FastF1Client` protocol (`get_events`, `get_sessions`, `get_drivers`). Stable keys use `<year>-<event-slug>` for meetings and `<meeting-key>-<session-slug>` for sessions. Timezone-naive source dates are ignored with a warning rather than assumed to be UTC; missing rows are skipped with warnings and `partial=True`. Client timeouts/connection errors map to `ProviderTransientError`, other failures to `ProviderPermanentError`.
+
+`FastF1SdkClient` is an optional lazy SDK binding. It imports FastF1 only when constructed and raises an actionable `ProviderPermanentError` when the SDK is unavailable. Its live path was not executed here: no live provider access is authorized for this work.
