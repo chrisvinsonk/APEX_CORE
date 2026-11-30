@@ -35,6 +35,15 @@ jobs:
         run: python -m mypy src
       - name: Unit tests
         run: python -m pytest tests
+      - name: Verify OpenAPI artifact
+        run: |
+          python scripts/export_openapi.py
+          git diff --exit-code -- docs/openapi.json
+      - name: Upload OpenAPI artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: openapi
+          path: docs/openapi.json
       - name: Validate development stack
         run: docker compose config -q
 
