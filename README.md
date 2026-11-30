@@ -67,9 +67,13 @@ npm run build
 
 Versions are pinned in `web/package.json` and `web/package-lock.json`. The scaffold renders an accessible application shell only; no API client, routing or domain UI is wired yet.
 
+## Local Docker Compose stack
+
+The development stack (API, web, PostgreSQL, Redis and Qdrant) is defined in `docker-compose.yml`. Start it with `docker compose up --build`; see [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) for verification and teardown commands. Health endpoints are added by FOUND-008.
+
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. Docker Compose, CI and health endpoints are added by FOUND-006, FOUND-007 and FOUND-008.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. CI is added by FOUND-007.
 
 ## Status
 
