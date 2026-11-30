@@ -13,7 +13,7 @@ Services:
 
 | Service | URL / purpose |
 |---|---|
-| API | http://localhost:8000 (OpenAPI at `/openapi.json`; dedicated health endpoints arrive in FOUND-008) |
+| API | http://localhost:8000 (OpenAPI at `/openapi.json`; liveness at `/health/live`, readiness at `/health/ready`) |
 | Web | http://localhost:5173 |
 | PostgreSQL | internal `postgres:5432`, dev database `apex` |
 | Redis | internal `redis:6379` |
@@ -25,10 +25,12 @@ Services:
 docker compose config -q
 docker compose ps
 curl -fsS http://localhost:8000/openapi.json >/dev/null
+curl -fsS http://localhost:8000/health/live >/dev/null
+curl -fsS http://localhost:8000/health/ready >/dev/null   # 503 while a dependency is down
 curl -fsS http://localhost:5173/ >/dev/null
 ```
 
-`api` waits for PostgreSQL and Redis health checks. The API healthcheck currently uses `/openapi.json` because FOUND-008 has not added `/health/live` and `/health/ready` yet.
+`api` waits for PostgreSQL and Redis health checks, and its own healthcheck uses the dependency-free `/health/live`. `/health/ready` probes PostgreSQL and Redis over TCP and Qdrant over HTTP using `HEALTH_CHECK_TIMEOUT_SECONDS` (default 2.0); it returns `{"status": "degraded"}` with HTTP 503 until every check is `up`. Probe details contain host and port only — never URL credentials.
 
 ## Stop
 

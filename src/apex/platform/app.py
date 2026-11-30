@@ -3,10 +3,9 @@
 from fastapi import FastAPI
 
 from apex import __version__
-from apex.platform.config import get_settings
+from apex.platform.config import APP_NAME, get_settings
+from apex.platform.health import create_health_router
 from apex.platform.logging import CorrelationIdMiddleware, configure_logging
-
-APP_NAME = "APEX_CORE"
 
 
 def create_app() -> FastAPI:
@@ -20,6 +19,7 @@ def create_app() -> FastAPI:
     instance.state.settings = settings
     configure_logging(settings)
     instance.add_middleware(CorrelationIdMiddleware)
+    instance.include_router(create_health_router())
     return instance
 
 

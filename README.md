@@ -10,8 +10,8 @@ Every created repository MUST follow the `APEX_*` convention. This repository is
 
 ## Pinned toolchain
 
-- Python 3.13.5 (see `.python-version`); backend package and dependency management arrive in FOUND-002.
-- Node 26.8.1 and npm 11.19.0 (see `.nvmrc`); the React/TypeScript scaffold arrives in FOUND-003.
+- Python 3.13.5 (see `.python-version`); backend package and pinned dependencies are in `pyproject.toml`.
+- Node 26.8.1 and npm 11.19.0 (see `.nvmrc`); the React/TypeScript workspace is in `web/`.
 - Git default branch: `main`.
 
 ## Planned modular-monolith layout
@@ -52,6 +52,10 @@ Copy `.env.example` to `.env` for local development; never commit real credentia
 
 Request logs are JSON lines with UTC timestamps, level, logger, message and correlation ID. `CorrelationIdMiddleware` accepts a bounded `X-Correlation-ID` header or generates one, echoes it on the response, and binds it for downstream handlers and background work via `bind_correlation_id()`. Logs record only method, path, status and duration — never request bodies, query strings or credential material.
 
+## Health endpoints
+
+`GET /health/live` is dependency-free and reports `status: ok`, service name, version and a UTC timestamp; it is safe for container liveness probes. `GET /health/ready` probes PostgreSQL and Redis over TCP and Qdrant over HTTP, using `HEALTH_CHECK_TIMEOUT_SECONDS` (default 2.0) from validated settings. It returns `{"status": "ready"}` with HTTP 200 when all checks are `up`, or `{"status": "degraded"}` with HTTP 503 otherwise. Probe details expose host and port only — never URL credentials. Responses are typed Pydantic models; the probe is injectable via `create_health_router(probe)` for deterministic tests.
+
 ## Frontend scaffold
 
 The workspace lives in `web/` with React 19, TypeScript strict mode, Vite 8 and Vitest. From the repository root:
@@ -69,7 +73,7 @@ Versions are pinned in `web/package.json` and `web/package-lock.json`. The scaff
 
 ## Local Docker Compose stack
 
-The development stack (API, web, PostgreSQL, Redis and Qdrant) is defined in `docker-compose.yml`. Start it with `docker compose up --build`; see [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) for verification and teardown commands. Health endpoints are added by FOUND-008.
+The development stack (API, web, PostgreSQL, Redis and Qdrant) is defined in `docker-compose.yml`. Start it with `docker compose up --build`; see [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) for verification and teardown commands. The API container's healthcheck uses `/health/live`.
 
 ## CI
 

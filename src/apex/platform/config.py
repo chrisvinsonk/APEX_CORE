@@ -7,8 +7,10 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
-from pydantic import SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+APP_NAME = "APEX_CORE"
 
 
 class AppEnvironment(StrEnum):
@@ -69,6 +71,7 @@ class Settings(BaseSettings):
     llm_model: str = ""
     fastf1_cache_dir: Path = Path("/app/.cache/fastf1")
     openf1_live_enabled: bool = False
+    health_check_timeout_seconds: float = Field(default=2.0, gt=0.0)
 
     @model_validator(mode="after")
     def validate_llm_configuration(self) -> Settings:
