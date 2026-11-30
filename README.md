@@ -1,0 +1,40 @@
+# APEX_CORE
+
+Phase 1 implementation repository for APEX: the AI Race Engineer and the F1 Race Strategy Simulator.
+
+This repository holds code and configuration only. The normative specification, architecture principles, ADRs, roadmap and task definitions live in `../APEX_IMPLEMENTATION_BLUEPRINT/`.
+
+## Repository naming
+
+Every created repository MUST follow the `APEX_*` convention. This repository is named `APEX_CORE`.
+
+## Pinned toolchain
+
+- Python 3.13.5 (see `.python-version`); backend package and dependency management arrive in FOUND-002.
+- Node 26.8.1 and npm 11.19.0 (see `.nvmrc`); the React/TypeScript scaffold arrives in FOUND-003.
+- Git default branch: `main`.
+
+## Planned modular-monolith layout
+
+```text
+src/apex/
+  platform/          # config, API, jobs, observability, health, persistence infrastructure
+  data_platform/     # provider adapters, canonical mapping, ingestion, lineage
+  telemetry/         # alignment, segmentation, metrics, comparison
+  race_engineer/     # engineering use cases, tools, evidence, agent graph
+  strategy_simulator/# race state, models, scenarios, Monte Carlo
+  knowledge/         # document ingestion, chunking, retrieval, citations
+web/                 # React + TypeScript workspace
+tests/               # backend unit/contract tests
+docs/                # implementation notes and local development guides
+```
+
+Domain modules must not import each other's internals. Cross-boundary calls use application interfaces and versioned DTOs.
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. Docker Compose, CI and health endpoints are added by FOUND-006, FOUND-007 and FOUND-008.
+
+## Status
+
+Stage 0 (repository foundation) is in progress. The generated dashboard in the blueprint is the authoritative status source; no task is `done` until its acceptance evidence is recorded.
