@@ -23,6 +23,10 @@ Adapters are injected into orchestration code, so tests use fake clients and com
 
 `FastF1SdkClient` is an optional lazy SDK binding. It imports FastF1 only when constructed and raises an actionable `ProviderPermanentError` when the SDK is unavailable. Its live path was not executed here: no live provider access is authorized for this work.
 
+### FastF1 session data (DATA-006)
+
+`FastF1SessionDataAdapter` implements `SessionDataPort` against a `FastF1DataClient` protocol (`get_laps`, `get_telemetry`, `get_weather`, `get_race_control`, `get_pit_and_stints`). Session keys use `<year>-<event-slug>-<session-slug>`. Durations are seconds (pandas `Timedelta` values are converted via `total_seconds()`), speeds km/h, temperatures Celsius, throttle/brake percent; coordinates stay in the source frame and are not labelled metres. SDK relative `Time` values become UTC only when the session exposes a timezone-aware start; otherwise a `ProviderValidationError` is raised instead of guessing. Missing/invalid rows become `None` with warnings/`partial=True`, and out-of-range DTO values are skipped with an `invalid_fields=<field>` reason code. `max_samples` (injected, default 10,000) is a local safety cap, not a provider limit. `FastF1SdkDataClient` is optional and lazy; its live path was not executed here.
+
 ## OpenF1 catalog adapter (DATA-003)
 
 `apex.data_platform.openf1.OpenF1CatalogAdapter` implements `SessionCatalogPort` against an `OpenF1Client` JSON protocol. Meeting/session/driver keys are the provider's numeric IDs as strings. Queries are limited to the `meetings`, `sessions` and `drivers` endpoints; name and date filters are applied locally so no undocumented query parameters are assumed. ISO timestamps with offsets are converted to UTC; naive timestamps are ignored with a warning. 4xx responses are permanent errors, 5xx/timeouts are transient errors. `OpenF1HttpClient` is historical/free-only, requires HTTPS, uses a bounded timeout and does not handle credentials or sponsored live access.
