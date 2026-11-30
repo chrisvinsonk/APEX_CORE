@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools==72.1.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apex-core"
+version = "0.1.0"
+description = "APEX Phase 1 modular monolith backend"
+readme = "README.md"
+requires-python = "==3.13.5"
+dependencies = [
+  "fastapi==0.115.6",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.0",
+  "uvicorn==0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "httpx==0.28.1",
+  "ruff==0.8.4",
+  "mypy==1.14.1",
+  "PyYAML==6.0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+strict = true

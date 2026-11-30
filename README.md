@@ -31,6 +31,19 @@ docs/                # implementation notes and local development guides
 
 Domain modules must not import each other's internals. Cross-boundary calls use application interfaces and versioned DTOs.
 
+## Backend package
+
+The backend uses a `src/` layout with pinned runtime and development dependencies in `pyproject.toml`. From the repository root:
+
+```bash
+python3 -m pip install -e '.[dev]'
+python3 -m ruff check .
+python3 -m mypy src
+python3 -m pytest tests
+```
+
+`apex.platform.app.create_app()` builds the FastAPI application; module-level `app` is the ASGI entrypoint. No domain routes, provider clients or persistence are wired yet.
+
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for task lifecycle, branch/commit conventions, secrets policy and verification commands. Docker Compose, CI and health endpoints are added by FOUND-006, FOUND-007 and FOUND-008.
